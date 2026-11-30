@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muhammad Hanzala | Computer Science Student &amp; AI Enthusiast</title>
+  <meta name="description" content="Portfolio of Muhammad Hanzala, a BS Computer Science student at the University of Sargodha with an interest in AI, programming and technology.">
+  <meta name="theme-color" content="#080D1A">
+
+  <!-- Apply saved theme before first paint to avoid a flash of the wrong theme -->
+  <script>
+    (function () {
+      document.documentElement.classList.add("js"); /* enables scroll-reveal styles only when JS runs */
+      try {
+        var saved = localStorage.getItem("theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) { /* storage unavailable: keep default dark theme */ }
+    })();
+  </script>
+
+  <!-- Fonts: the only external request. System fallbacks are defined in style.css -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Inline favicon (avoids a missing-favicon error in the console) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080D1A'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='%2306B6D4'%3EMH%3C/text%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Decorative animated neural-network background (drawn by script.js) -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="site-header" id="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a href="#home" class="nav-logo" aria-label="Muhammad Hanzala, back to top">MH</a>
+
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#education" class="nav-link">Education</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to light theme">
+          <!-- Moon (shown in dark mode) -->
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <!-- Sun (shown in light mode) -->
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+
+        <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero section" id="home" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <p class="hero-greeting">Hello, I'm</p>
+          <h1 id="hero-title" class="hero-name">Muhammad Hanzala</h1>
+          <p class="hero-role">
+            Computer Science Student &amp; AI Enthusiast
+          </p>
+          <p class="hero-typing" aria-live="off">
+            <span class="typing-prefix">I'm a </span><span id="typed-text">Computer Science Student</span><span class="typing-cursor" aria-hidden="true"></span>
+          </p>
+          <p class="hero-desc">
+            I'm studying BS Computer Science at the University of Sargodha and building my programming
+            skills through coursework and small personal projects. I'm especially curious about
+            artificial intelligence and how it can solve real problems.
+          </p>
+          <div class="hero-cta">
+            <a href="#contact" class="btn btn-primary">Contact me</a>
+            <a href="#projects" class="btn btn-ghost">View projects</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="avatar-frame" id="avatar-frame">
+            <img
+              src="assets/profile.jpg"
+              alt="Portrait of Muhammad Hanzala"
+              class="avatar-img"
+              id="avatar-img"
+              width="360"
+              height="360"
+              decoding="async">
+            <!-- Shown by script.js only if assets/profile.jpg fails to load -->
+            <div class="avatar-fallback" id="avatar-fallback" aria-hidden="true">MH</div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-hint" aria-label="Scroll to About section">
+        <span class="scroll-hint-dot"></span>
+      </a>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 id="about-title" class="section-title">About me</h2>
+          <p class="section-sub">A student building a foundation in programming and AI.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p>
+              I'm Muhammad Hanzala, a Computer Science student at the University of Sargodha with an
+              interest in artificial intelligence, programming and technology.
+            </p>
+            <p>
+              I'm developing my technical knowledge and practical skills through academic learning and
+              personal projects. So far I've worked with HTML, Python and C, and I've built small
+              projects like a calculator, a to-do list and a complaint submission form.
+            </p>
+            <p>
+              My goal is to grow into a capable developer who can build useful, well-designed software,
+              and to learn how AI systems work along the way.
+            </p>
+          </div>
+
+          <ul class="about-facts reveal" aria-label="Quick facts">
+            <li class="fact-card tilt">
+              <span class="fact-label">University</span>
+              <span class="fact-value">University of Sargodha</span>
+            </li>
+            <li class="fact-card tilt">
+              <span class="fact-label">Degree</span>
+              <span class="fact-value">BS Computer Science</span>
+            </li>
+            <li class="fact-card tilt">
+              <span class="fact-label">Location</span>
+              <span class="fact-value">Sargodha, Pakistan</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 id="skills-title" class="section-title">Skills</h2>
+          <p class="section-sub">What I work with and how I work with others.</p>
+        </div>
+
+        <div class="skills-group reveal">
+          <h3 class="group-title">Programming and technical skills</h3>
+          <ul class="skill-grid">
+            <li class="skill-card tilt">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
+              <span class="skill-name">HTML</span>
+            </li>
+            <li class="skill-card tilt">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-4 0-4 1.5-4 3v2h4v1H6c-2 0-3 1.5-3 4s1 4 3 4h1v-2.5c0-1.5 1-2.5 2.5-2.5H14c1.5 0 2-1 2-2V6c0-2-2-3-4-3z"/><path d="M12 21c4 0 4-1.5 4-3v-2h-4v-1h6c2 0 3-1.5 3-4s-1-4-3-4h-1v2.5c0 1.5-1 2.5-2.5 2.5H10c-1.5 0-2 1-2 2v4c0 2 2 3 4 3z"/></svg>
+              <span class="skill-name">Python</span>
+            </li>
+            <li class="skill-card tilt">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 8.5A6.5 6.5 0 1 0 17.5 15.5"/></svg>
+              <span class="skill-name">C</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="skills-group reveal">
+          <h3 class="group-title">Development tools</h3>
+          <ul class="skill-grid">
+            <li class="skill-card tilt">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 15l4-6 4 6"/></svg>
+              <span class="skill-name">Canva</span>
+            </li>
+            <li class="skill-card tilt">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg>
+              <span class="skill-name">CapCut</span>
+            </li>
+            <li class="skill-card tilt">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h8"/></svg>
+              <span class="skill-name">MS Office</span>
+            </li>
+            <li class="skill-card tilt">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></svg>
+              <span class="skill-name">VS Code</span>
+            </li>
+            <li class="skill-card tilt">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 4-6 2-11.5 5"/></svg>
+              <span class="skill-name">Git</span>
+            </li>
+            <li class="skill-card tilt">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              <span class="skill-name">GitHub</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="skills-group reveal">
+          <h3 class="group-title">Soft skills</h3>
+          <ul class="skill-grid">
+            <li class="skill-card tilt">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.600 7.100L4 20l1-4.500A8 8 0 1 1 21 12z"/></svg>
+              <span class="skill-name">Communication</span>
+            </li>
+            <li class="skill-card tilt">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.5-4 3-6 6.500-6s6 2 6.500 6M16 4.500a3.500 3.500 0 0 1 0 7M18 14c2 .5 3.200 2.500 3.500 6"/></svg>
+              <span class="skill-name">Teamwork</span>
+            </li>
+            <li class="skill-card tilt">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.5 1 1.200 1 2.100h5c0-.9.400-1.600 1-2.100A6 6 0 0 0 12 3z"/></svg>
+              <span class="skill-name">Problem solving</span>
+            </li>
+            <li class="skill-card tilt">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>
+              <span class="skill-name">Leadership</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EDUCATION ============ -->
+    <section class="section" id="education" aria-labelledby="education-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 id="education-title" class="section-title">Education</h2>
+          <p class="section-sub">Where I'm studying now.</p>
+        </div>
+
+        <div class="timeline reveal">
+          <article class="edu-card tilt">
+            <div class="edu-top">
+              <h3 class="edu-degree">BS Computer Science</h3>
+              <span class="edu-period">2025–2029</span>
+            </div>
+            <p class="edu-school">University of Sargodha</p>
+            <dl class="edu-details">
+              <div>
+                <dt>Current semester</dt>
+                <dd>3rd Semester</dd>
+              </div>
+              <div>
+                <dt>CGPA</dt>
+                <dd data-cgpa>3.08</dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 id="experience-title" class="section-title">Experience</h2>
+          <p class="section-sub">Early in my journey.</p>
+        </div>
+
+        <div class="experience-card reveal">
+          <h3>No professional experience yet</h3>
+          <p>
+            I haven't held a professional role yet. Right now I'm building my skills through academic
+            learning and personal projects, and I'm open to opportunities where I can learn from
+            experienced developers and contribute what I can.
+          </p>
+          <a href="#projects" class="btn btn-ghost">See what I've built</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 id="projects-title" class="section-title">Projects</h2>
+          <p class="section-sub">Small projects that helped me practise the fundamentals.</p>
+        </div>
+
+        <div class="filter-bar reveal" role="group" aria-label="Filter projects by technology">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-filter="html" aria-pressed="false">HTML</button>
+          <button type="button" class="filter-btn" data-filter="python" aria-pressed="false">Python</button>
+        </div>
+
+        <p class="filter-status" id="filter-status" role="status" aria-live="polite"></p>
+
+        <!--
+          To show GitHub / Live demo buttons later, put your real project links in the
+          data-github and data-demo attributes of a card below (leave them empty until then).
+          script.js adds the buttons only when a valid http(s) URL is present.
+        -->
+        <div class="project-grid" id="project-grid">
+
+          <article class="project-card tilt" data-tech="python" data-github="" data-demo="">
+            <div class="project-visual" aria-hidden="true">
+              <div class="mock-calc">
+                <div class="mock-calc-screen">42</div>
+                <div class="mock-calc-keys">
+                  <span></span><span></span><span></span><span class="op"></span>
+                  <span></span><span></span><span></span><span class="op"></span>
+                  <span></span><span></span><span></span><span class="op"></span>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Calculator</h3>
+              <p class="project-desc">A calculator that performs basic arithmetic operations, built to practise functions, input handling and program logic.</p>
+              <ul class="tag-list" aria-label="Technologies">
+                <li class="tag">Python</li>
+              </ul>
+              <div class="project-links"></div>
+            </div>
+          </article>
+
+          <article class="project-card tilt" data-tech="python" data-github="" data-demo="">
+            <div class="project-visual" aria-hidden="true">
+              <div class="mock-todo">
+                <div class="mock-todo-row done"><i></i><b></b></div>
+                <div class="mock-todo-row"><i></i><b></b></div>
+                <div class="mock-todo-row"><i></i><b></b></div>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">To-Do List</h3>
+              <p class="project-desc">A task list for adding, tracking and removing tasks, built to practise working with lists and user input.</p>
+              <ul class="tag-list" aria-label="Technologies">
+                <li class="tag">Python</li>
+              </ul>
+              <div class="project-links"></div>
+            </div>
+          </article>
+
+          <article class="project-card tilt" data-tech="html" data-github="" data-demo="">
+            <div class="project-visual" aria-hidden="true">
+              <div class="mock-form">
+                <b></b><b></b><b class="tall"></b><span></span>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Complaint Submission Form</h3>
+              <p class="project-desc">A web form for collecting a complaint's details, built to practise page structure and form fields.</p>
+              <ul class="tag-list" aria-label="Technologies">
+                <li class="tag">HTML</li>
+              </ul>
+              <div class="project-links"></div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 id="contact-title" class="section-title">Contact</h2>
+          <p class="section-sub">Get in touch by email or phone, or use the form below.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <a class="contact-card tilt" href="mailto:hanzalarasheed078@gmail.com">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+              <span>
+                <span class="contact-label">Email</span>
+                <span class="contact-value">hanzalarasheed078@gmail.com</span>
+              </span>
+            </a>
+            <a class="contact-card tilt" href="tel:+923279561479">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+              <span>
+                <span class="contact-label">Phone</span>
+                <span class="contact-value">0327 9561479</span>
+              </span>
+            </a>
+          </div>
+
+          <form class="contact-form reveal" id="contact-form" novalidate>
+            <div class="form-note" id="form-note">
+              This is a static website, so the form can't send messages by itself. After you fill it in,
+              you can open your email app with the message ready to send.
+            </div>
+
+            <div class="field">
+              <label for="cf-name">Name</label>
+              <input type="text" id="cf-name" name="name" autocomplete="name" required aria-describedby="cf-name-error">
+              <p class="field-error" id="cf-name-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="cf-email">Email</label>
+              <input type="email" id="cf-email" name="email" autocomplete="email" required aria-describedby="cf-email-error">
+              <p class="field-error" id="cf-email-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="cf-subject">Subject</label>
+              <input type="text" id="cf-subject" name="subject" required aria-describedby="cf-subject-error">
+              <p class="field-error" id="cf-subject-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="cf-message">Message</label>
+              <textarea id="cf-message" name="message" rows="5" required aria-describedby="cf-message-error"></textarea>
+              <p class="field-error" id="cf-message-error" aria-live="polite"></p>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Check message</button>
+
+            <!-- Filled by script.js after the form passes validation -->
+            <div class="form-result" id="form-result" role="status" aria-live="polite" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p class="footer-name">Muhammad Hanzala</p>
+        <p class="footer-role">Computer Science Student &amp; AI Enthusiast</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="footer-contact">
+        <a href="mailto:hanzalarasheed078@gmail.com">hanzalarasheed078@gmail.com</a>
+        <a href="tel:+923279561479">0327 9561479</a>
+      </div>
+    </div>
+    <p class="footer-copy container">&copy; <span id="year">2026</span> Muhammad Hanzala. All rights reserved.</p>
+  </footer>
+
+  <!-- Back-to-top button (shown by script.js after scrolling) -->
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top" hidden>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
